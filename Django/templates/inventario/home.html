@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="text-center mb-4">
+    <h1 class="page-title fw-semibold">Panel de Gestión</h1>
+  </div>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="list-group shadow-sm">
+        <a class="list-group-item list-group-item-action" href="{% url 'docentes' %}">Docentes</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'estudiantes' %}">Estudiantes</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'salas' %}">Salas</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'materiales' %}">Materiales</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'prestamos' %}">Préstamos</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'reportes' %}">Reportes</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

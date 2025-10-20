@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">{{ prestamo|default:'Nuevo préstamo' }}</h5>
+          <form method="post" action="{{ form_action }}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Material</label>
+              <select name="material" class="form-select" required>
+                <option value="" disabled selected>Seleccione</option>
+                {% for m in materiales %}
+                  <option value="{{ m.id }}" {% if prestamo.material == m.id %}selected{% endif %}>{{ m.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Docente</label>
+              <select name="docente" class="form-select" required>
+                <option value="" disabled selected>Seleccione</option>
+                {% for d in docentes %}
+                  <option value="{{ d.id }}" {% if prestamo.docente == d.id %}selected{% endif %}>{{ d.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Estudiante</label>
+              <select name="estudiante" class="form-select" required>
+                <option value="" disabled selected>Seleccione</option>
+                {% for e in estudiantes %}
+                  <option value="{{ e.id }}" {% if prestamo.estudiante == e.id %}selected{% endif %}>{{ e.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Sala</label>
+              <select name="sala" class="form-select">
+                <option value="">—</option>
+                {% for s in salas %}
+                  <option value="{{ s.id }}" {% if prestamo.sala == s.id %}selected{% endif %}>{{ s.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Fecha</label>
+              <input type="date" name="fecha" class="form-control" value="{{ prestamo.fecha|default:'' }}">
+            </div>
+            {% if prestamo %}
+              <div class="mb-3">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-select">
+                  <option value="pendiente" {% if prestamo.estado == 'pendiente' %}selected{% endif %}>pendiente</option>
+                  <option value="devuelto" {% if prestamo.estado == 'devuelto' %}selected{% endif %}>devuelto</option>
+                </select>
+              </div>
+            {% endif %}
+            <button class="btn btn-primary">Guardar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Préstamos</h5>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th><th>Material</th><th>Docente</th><th>Estudiante</th><th>Sala</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in prestamos %}
+                  <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.material_nombre }}</td>
+                    <td>{{ p.docente_nombre }}</td>
+                    <td>{{ p.estudiante_nombre }}</td>
+                    <td>{{ p.sala_nombre }}</td>
+                    <td>{{ p.fecha }}</td>
+                    <td class="text-capitalize">{{ p.estado }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-secondary" href="?editar={{ p.id }}">Editar</a>
+                      <a class="btn btn-sm btn-outline-danger" href="/prestamos/eliminar/{{ p.id }}/">Eliminar</a>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="8" class="text-center text-muted">Sin registros</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

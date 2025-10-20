@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">{{ sala|default:'Nueva sala' }}</h5>
+          <form method="post" action="{{ form_action }}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" name="nombre" class="form-control" value="{{ sala.nombre|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Ubicación</label>
+              <input type="text" name="ubicacion" class="form-control" value="{{ sala.ubicacion|default:'' }}">
+            </div>
+            <button class="btn btn-primary">Guardar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Salas</h5>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th><th>Nombre</th><th>Ubicación</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in salas %}
+                  <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.nombre }}</td>
+                    <td>{{ s.ubicacion }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-secondary" href="?editar={{ s.id }}">Editar</a>
+                      <a class="btn btn-sm btn-outline-danger" href="/salas/eliminar/{{ s.id }}/">Eliminar</a>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="5" class="text-center text-muted">Sin registros</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
