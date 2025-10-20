@@ -1,0 +1,30 @@
+# ==== Python / Django ====
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.pyc
+.DS_Store
+.env
+.venv/
+db.sqlite3
+/static/
+media/
+
+# ==== Node.js ====
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+
+# ==== Firebase / Claves ====
+api/config/serviceAccountKey.json
+
+# ==== Sistema / IDE ====
+.vscode/
+.idea/
+*.iml
+*.swp
+Thumbs.db
